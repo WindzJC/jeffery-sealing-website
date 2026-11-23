@@ -56,7 +56,27 @@
     track.scrollBy({ left: dir * step, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
   }
 
+  var activeFilter = 'all';
+  var shelfReveal = null;
+
+  function revealFilteredBooks() {
+    if (shelfReveal) { shelfReveal.cancel(); shelfReveal = null; }
+    if (!track || reduceMotion.matches || typeof track.animate !== 'function') return;
+    shelfReveal = track.animate(
+      [{ opacity: 0.64, transform: 'translateY(5px)' },
+       { opacity: 1, transform: 'translateY(0)' }],
+      { duration: 210, easing: 'cubic-bezier(.2,.65,.3,1)' }
+    );
+  }
+  if (reduceMotion.addEventListener) {
+    reduceMotion.addEventListener('change', function (e) {
+      if (e.matches && shelfReveal) { shelfReveal.cancel(); shelfReveal = null; }
+    });
+  }
+
   function applyFilter(name) {
+    var changed = name !== activeFilter;
+    activeFilter = name;
     var shown = 0;
     cards.forEach(function (card) {
       var match = name === 'all' || card.dataset.group === name;
@@ -70,6 +90,7 @@
     }
     if (count) count.textContent = 'Showing ' + shown + ' of ' + cards.length + ' books';
     if (track) { track.scrollLeft = 0; updateShelf(); }
+    if (changed) revealFilteredBooks();
   }
 
   if (track && cards.length && shelfNav) {

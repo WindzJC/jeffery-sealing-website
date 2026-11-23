@@ -714,3 +714,17 @@ section[id]{scroll-margin-top:76px}
   .photo-mount:not(:has(img)){aspect-ratio:3/2}
   .plate-mono{font-size:3.6rem}
 }
+
+/* November 24: restrained feedback for deliberate interactions.
+   Native link activation and keyboard focus stay immediate. */
+@media(prefers-reduced-motion:no-preference){
+  .index .filters button{transition:background-color .16s ease,color .16s ease,box-shadow .16s ease,transform .12s ease}
+  .shelf-btn{transition:background-color .15s ease,opacity .15s ease,transform .12s ease}
+  .menu-toggle{transition:background-color .15s ease,color .15s ease,transform .12s ease}
+  .index .filters button:active,.shelf-btn:not([aria-disabled="true"]):active,.menu-toggle:active{transform:translateY(1px)}
+  a:not(.btn){transition:color .15s ease,text-decoration-color .15s ease}
+  a:not(.btn):active{text-decoration-color:currentColor}
+}
+@media(prefers-reduced-motion:reduce){
+  .btn:active,.index .filters button:active,.shelf-btn:active,.menu-toggle:active{transform:none}
+}
