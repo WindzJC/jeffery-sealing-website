@@ -1,0 +1,6 @@
+# Keep every preview address out of search results; the official domain is unaffected.
+https://jeffery-sealing-website.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.jeffery-sealing-website.pages.dev/*
+  X-Robots-Tag: noindex
